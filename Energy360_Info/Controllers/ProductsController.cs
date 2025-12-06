@@ -1,5 +1,6 @@
 ﻿using Data.IServices;
 using Data.Services;
+using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.AspNetCore.Mvc;
 using Modelos.DTOs;
 using Modelos.Entities;
@@ -46,8 +47,9 @@ namespace Energy360_Info.Controllers
         {
             try
             {
-                var product = await _productService.GetProductById(id);
-                var productActual = rellenarProducto(product, id);
+                //var product = await _productService.GetProductById(id);
+                var products = await _productService.GetProductById(id);
+                var productActual = rellenarProducto(products, id);
                 return Ok(productActual);
             }
             catch (Exception)
@@ -59,48 +61,22 @@ namespace Energy360_Info.Controllers
 
         private  Product rellenarProducto(Product product, int id)
         {
-            var productActual = new Product();
-            if (id == 2)
+            //var productActual = new Product();
+            if (id == 1)
             {
-                productActual = new Product
-                {
-                    ProductID = product.ProductID,
-                    ProductName = product.ProductName,
-                    ProductType = product.ProductType,
-                    CreatedAt = product.CreatedAt,
-                    Prices = product.Prices,
-                    Locations = product.Locations,
-                    Details = []
-                };
-                return productActual;
+                // Quitar detalles
+                product.Details = new List<ProductDetail>();
+                return product;
             }
-            else if (id == 3)
+            else if (id == 2)
             {
-                productActual = new Product
-                {
-                    ProductID = product.ProductID,
-                    ProductName = product.ProductName,
-                    ProductType = product.ProductType,
-                    CreatedAt = product.CreatedAt,
-                    Prices = product.Prices,
-                    Locations = [],
-                    Details = product.Details
-                };
-                return productActual;
+                // Quitar localizaciones
+                product.Locations = new List<ProductLocation>();
+                return product;
             }
             else
             {
-                productActual = new Product
-                {
-                    ProductID = product.ProductID,
-                    ProductName = product.ProductName,
-                    ProductType = product.ProductType,
-                    CreatedAt = product.CreatedAt,
-                    Prices = product.Prices,
-                    Locations = product.Locations,
-                    Details = product.Details
-                };
-                return productActual;
+                return product;
             }
         }
     }
